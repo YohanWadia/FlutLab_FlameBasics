@@ -8,7 +8,7 @@ class ScrollingBackground extends PositionComponent {
   late SpriteComponent bg1;
   late SpriteComponent bg2;
 
-  ScrollingBackground(this.imageFileName1,this.imageFileName2);
+  ScrollingBackground(this.imageFileName1, this.imageFileName2);
 
   @override
   Future<void> onLoad() async {
@@ -31,7 +31,7 @@ class ScrollingBackground extends PositionComponent {
     bg2 = SpriteComponent(
       sprite: loadedSprite2,
       size: size,
-      position: Vector2(bg1.width,0), // Placed directly after bg1
+      position: Vector2(bg1.width - 1, 0), // Placed directly after bg1
     );
 
     // 4. Add them as children so Flame automatically renders them!
@@ -54,14 +54,12 @@ class ScrollingBackground extends PositionComponent {
   void checkSendBehind() {
     // When bg1 completely leaves the screen to the left, snap it right after bg2
     if ((bg1.x + bg1.width) <= 0) {
-      bg1.x = bg2.x + bg2.width;
+      bg1.x = bg2.x + bg2.width - 1;
     }
 
     // When bg2 completely leaves the screen to the left, snap it right after bg1
     if ((bg2.x + bg2.width) <= 0) {
-      bg2.x = bg1.x + bg1.width;
+      bg2.x = bg1.x + bg1.width - 1;
     }
   }
-
-
 }

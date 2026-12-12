@@ -21,31 +21,18 @@ class Lesson1Game extends FlameGame {
     //background.position = size / 2;
     //background.anchor = Anchor.center;
 
-
-
-
     // STEP 2:  image background
     //background = ImageBackground(size,'background.jpg');
-
-
-
 
     // STEP 3:  scrolling backgrounds!
     background = ScrollingBackground('bkgd1.jpg', 'bkgd2.jpg');
     background.scrollSpeed = 100;
 
-
-
-
-
-
     // Add it to the game stage
     add(background);
 
-
-
     //Bonus
-   //MyPlane plane = MyPlane('plane.png');
+    //MyPlane plane = MyPlane('plane.png');
     //add(plane);
   }
 }

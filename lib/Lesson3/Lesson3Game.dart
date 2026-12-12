@@ -1,7 +1,7 @@
 // Lesson3/Lesson3Game.dart
 import 'package:flame/game.dart';
 import 'package:flame/events.dart';
-import 'package:flame_basics/Lesson3/JumpPhysics.dart';
+import 'JumpPhysics.dart';
 import 'NumbersAni.dart';
 import 'Sprite1Ani.dart';
 import 'Sprite3Ani.dart';
@@ -24,12 +24,8 @@ class Lesson3Game extends FlameGame with HasKeyboardHandlerComponents {
     // STEP 3: Jump Gravity and Audio
     //final spriteDemo = Sprite3Ani();
 
-
     add(spriteDemo);
   }
-
-
-
 
   @override
   void onRemove() {

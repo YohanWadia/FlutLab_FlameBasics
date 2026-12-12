@@ -6,9 +6,10 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'TankGame.dart';
-import 'bullet.dart';
+import 'Bullet.dart';
 
-class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGame>, CollisionCallbacks {
+class BattleTank extends SpriteComponent
+    with KeyboardHandler, HasGameRef<TankGame>, CollisionCallbacks {
   final int playerNumber;
   double speed = 200.0;
   int horizontalDirection = 0;
@@ -38,19 +39,18 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
 
     add(
       PolygonHitbox([
-        Vector2(10, 60),
-        Vector2(30, 15),
-        Vector2(120, 5),
-        Vector2(130, 110),
-        Vector2(110, 130),
-        Vector2(30, 130),
-        Vector2(0, 110),
-      ])
+          Vector2(10, 60),
+          Vector2(30, 15),
+          Vector2(120, 5),
+          Vector2(130, 110),
+          Vector2(110, 130),
+          Vector2(30, 130),
+          Vector2(0, 110),
+        ])
         ..paint = yellowStroke
         ..renderShape = true,
     );
   }
-
 
   @override
   bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
@@ -63,7 +63,8 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
       if (keysPressed.contains(LogicalKeyboardKey.keyD)) {
         horizontalDirection = 1;
       }
-      if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.keyW) {
+      if (event is KeyDownEvent &&
+          event.logicalKey == LogicalKeyboardKey.keyW) {
         shoot();
       }
       //print("1. $playerNumber : $horizontalDirection | ${scale.x}");
@@ -77,7 +78,8 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
       if (keysPressed.contains(LogicalKeyboardKey.arrowRight)) {
         horizontalDirection = 1;
       }
-      if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.space) {
+      if (event is KeyDownEvent &&
+          event.logicalKey == LogicalKeyboardKey.space) {
         shoot();
       }
       //print("2. $playerNumber : $horizontalDirection | ${scale.x}");
@@ -86,13 +88,16 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
     return true;
   }
 
-
   void shoot() {
     if (isDestroyed) return;
-    final bullet = Bullet(playerNumber,  scale.x.sign.toInt());
+    final bullet = Bullet(playerNumber, scale.x.sign.toInt());
     //set the bullets position according to facing right(1) or left(-1)
-    if(scale.x.sign>0){ bullet.position = Vector2(position.x+120, position.y + 20); }//right
-    else{ bullet.position = Vector2(position.x -120, position.y + 20); }//left
+    if (scale.x.sign > 0) {
+      bullet.position = Vector2(position.x + 120, position.y + 20);
+    } //right
+    else {
+      bullet.position = Vector2(position.x - 120, position.y + 20);
+    } //left
     gameRef.add(bullet);
     // Play gunshot audio
     FlameAudio.play('gunshot.mp3');
@@ -108,17 +113,27 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
     if (lives <= 0) {
       isDestroyed = true;
       removeFromParent();
-      gameRef.triggerGameOver(playerNumber == 1 ? 2 : 1); // Declare the other player winner
+      gameRef.triggerGameOver(
+        playerNumber == 1 ? 2 : 1,
+      ); // Declare the other player winner
     }
   }
 
   void triggerExplosion() async {
     final explosionImage = await gameRef.images.load('explosion.png');
     // Assuming explosion.png is a sprite sheet with 8 horizontal frames
-    final spriteSheet = SpriteSheet(image: explosionImage, srcSize: Vector2(256, 256));
+    final spriteSheet = SpriteSheet(
+      image: explosionImage,
+      srcSize: Vector2(256, 256),
+    );
 
     final explosionAnimation = SpriteAnimationComponent(
-      animation: spriteSheet.createAnimation(row: 0, stepTime: 0.05, to: 8,loop: false),
+      animation: spriteSheet.createAnimation(
+        row: 0,
+        stepTime: 0.05,
+        to: 8,
+        loop: false,
+      ),
       size: Vector2(130, 130),
       anchor: Anchor.center,
       position: center.clone(),
@@ -128,7 +143,10 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
   }
 
   @override
-  void onCollisionStart(Set<Vector2> intersectionPoints, PositionComponent other) {
+  void onCollisionStart(
+    Set<Vector2> intersectionPoints,
+    PositionComponent other,
+  ) {
     super.onCollisionStart(intersectionPoints, other);
 
     // Tank-to-tank bump mechanic
@@ -148,7 +166,7 @@ class BattleTank extends SpriteComponent with KeyboardHandler, HasGameRef<TankGa
     if (horizontalDirection != 0) {
       position.x += horizontalDirection * speed * dt;
       if (horizontalDirection > 0) {
-        scale.x = 1.0 ;
+        scale.x = 1.0;
       } else {
         scale.x = -1.0;
       }

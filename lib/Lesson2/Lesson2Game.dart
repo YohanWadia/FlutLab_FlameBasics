@@ -1,5 +1,5 @@
 import 'package:flame/game.dart';
-import 'package:flame_basics/Lesson2/Sprite4.dart';
+import 'Sprite4.dart';
 import 'package:flutter/material.dart';
 import 'KeyDebuggerGame.dart';
 import 'Sprite1.dart';
@@ -20,10 +20,8 @@ class Lesson2Game extends FlameGame with HasKeyboardHandlerComponents {
     //UNDERSTAND KEY EVENTS
     //final spriteDemo = KeyDebuggerGame();
 
-
     // STEP 2: Load Sprite2 demo (KeyDOWN Controls: Step vs Continuous)
     //final spriteDemo = Sprite2();
-
 
     // STEP 3: Load Sprite3 demo (Flame Effects & Tap Interactions)
     //final spriteDemo = Sprite3();
