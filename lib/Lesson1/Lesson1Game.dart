@@ -25,8 +25,8 @@ class Lesson1Game extends FlameGame {
     //background = ImageBackground(size,'background.jpg');
 
     // STEP 3:  scrolling backgrounds!
-    background = ScrollingBackground('bkgd1.jpg', 'bkgd2.jpg');
-    background.scrollSpeed = 100;
+    //background = ScrollingBackground('bkgd1.jpg', 'bkgd2.jpg');
+    //background.scrollSpeed = 100;
 
     // Add it to the game stage
     add(background);
