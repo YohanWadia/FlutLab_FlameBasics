@@ -15,7 +15,7 @@ class Lesson1Game extends FlameGame {
     // STEP 1: Just add a solid color background with a Paint
     Paint myPaint = Paint();
     myPaint.color = Colors.blueAccent;
-    //final background = ColorBackground(size, myPaint);
+    final background = ColorBackground(size, myPaint);
 
     //background = ColorBackground(Vector2(600,400), myPaint);
     //background.position = size / 2;
